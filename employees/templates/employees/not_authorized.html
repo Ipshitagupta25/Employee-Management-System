@@ -1,0 +1,9 @@
+{% extends 'employees/base.html' %}
+{% block title %}Not Authorized{% endblock %}
+{% block content %}
+    <div class="alert alert-danger">
+        <h4>Access Denied</h4>
+        <p>You are not authorized to view this page.</p>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+    </div>
+{% endblock %}

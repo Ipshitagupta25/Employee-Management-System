@@ -1,0 +1,9 @@
+{% extends 'employees/base.html' %}
+{% block title %}No Employee Profile{% endblock %}
+{% block content %}
+    <div class="alert alert-warning">
+        <h4>No Employee Profile Linked</h4>
+        <p>Your login is not linked to any Employee record, so you can't apply for leave.</p>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+    </div>
+{% endblock %}

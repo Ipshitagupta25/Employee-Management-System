@@ -52,6 +52,7 @@
         <a href="{% url 'attendance_list' %}">Attendance</a>
         <a href="{% url 'leave_list' %}">Leave Requests</a>
         <a href="{% url 'apply_leave' %}">Apply for Leave</a>
+        <a href="{% url 'log_list' %}"> Data Logs</a>
         {% if request.user.is_superuser %}
         <a href="{% url 'mark_attendance' %}">Mark Attendance</a>
         <a href="/admin/">Admin Panel</a>

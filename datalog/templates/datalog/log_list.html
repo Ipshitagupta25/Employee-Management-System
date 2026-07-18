@@ -1,0 +1,131 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}
+Data Logs
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">📋 Data Log Handling</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Total Logs</h5>
+                <h2>{{ total_logs }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning">
+            <div class="card-body">
+                <h5>Pending</h5>
+                <h2>{{ pending_logs }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Completed</h5>
+                <h2>{{ completed_logs }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<form method="GET" class="row mb-3">
+
+    <div class="col-md-5">
+        <input type="text"
+               name="search"
+               class="form-control"
+               placeholder="Search Employee / Title"
+               value="{{ search }}">
+    </div>
+
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">
+            Search
+        </button>
+    </div>
+
+    <div class="col-md-2">
+        <a href="{% url 'add_log' %}" class="btn btn-success w-100">
+            Add Log
+        </a>
+    </div>
+
+</form>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+    <tr>
+        <th>ID</th>
+        <th>Employee</th>
+        <th>Title</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for log in logs %}
+
+    <tr>
+
+        <td>{{ log.id }}</td>
+        <td>{{ log.employee }}</td>
+        <td>{{ log.title }}</td>
+        <td>{{ log.log_type }}</td>
+        <td>{{ log.status }}</td>
+        <td>{{ log.created_at|date:"d M Y" }}</td>
+
+        <td>
+
+            <a href="{% url 'edit_log' log.id %}" class="btn btn-warning btn-sm">
+                Edit
+            </a>
+
+            <a href="{% url 'delete_log' log.id %}" class="btn btn-danger btn-sm">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="7" class="text-center">
+            No Logs Available
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

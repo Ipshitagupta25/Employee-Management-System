@@ -48,4 +48,14 @@
             <td>{{ emp.salary }}</td>
             {% if request.user.is_superuser %}
             <td>
-                <a href="{% url 'edit_employee' emp.id %}"
+                <a href="{% url 'edit_employee' emp.id %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'delete_employee' emp.id %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center">No employees found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

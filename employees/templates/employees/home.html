@@ -83,14 +83,4 @@
         </div>
     </div>
     {% endif %}
-
-    <div class="d-grid gap-3 col-md-4 mt-4">
-        <a href="{% url 'employee_list' %}" class="btn btn-primary btn-lg">View Employees</a>
-        <a href="{% url 'attendance_list' %}" class="btn btn-success btn-lg">View Attendance</a>
-        {% if request.user.is_superuser %}
-        <a href="{% url 'mark_attendance' %}" class="btn btn-info btn-lg">Mark Attendance</a>
-        {% endif %}
-        <a href="{% url 'leave_list' %}" class="btn btn-warning btn-lg">Leave Requests</a>
-        <a href="{% url 'apply_leave' %}" class="btn btn-secondary btn-lg">Apply for Leave</a>
-    </div>
 {% endblock %}
